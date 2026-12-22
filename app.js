@@ -28,11 +28,15 @@
   }
 
   const share = document.querySelector('#share');
-  share.addEventListener('click', () => {
-    const url = location.origin + location.pathname;
-    if (navigator.share) navigator.share({ title: document.title, url }).catch(() => {});
-    else navigator.clipboard.writeText(url).then(() => { share.textContent = 'Ссылка скопирована'; });
-  });
+  if (share) {
+    share.addEventListener('click', () => {
+      const url = location.origin + location.pathname;
+      if (navigator.share) navigator.share({ title: document.title, url }).catch(() => {});
+      else if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(url).then(() => { share.textContent = 'Ссылка скопирована'; }).catch(() => {});
+      }
+    });
+  }
 
   const quizForm = document.querySelector('#quiz-form');
   const result = document.querySelector('#quiz-result');

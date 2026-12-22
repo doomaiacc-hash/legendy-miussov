@@ -74,3 +74,42 @@ h1, h2, h3, p, li, a { overflow-wrap: break-word; }
   .timeline-item { grid-template-columns: 1fr; gap: 4px; }
   .video-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Раскрывающиеся исторические карточки в разделе «Мифы и символы» */
+.expandable-story { padding: 0; overflow: hidden; }
+.expandable-story > summary { position: relative; display: block; cursor: pointer; list-style: none; padding: 27px 54px 25px 28px; }
+.expandable-story > summary::-webkit-details-marker { display: none; }
+.expandable-story > summary::marker { content: ""; }
+.expandable-story > summary:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; }
+.expandable-story > summary h3 { margin: 8px 0; }
+.expandable-story > summary p { margin: 0 0 17px; }
+.story-open-prompt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--wine); font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+.story-open-prompt span { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid #d8cbbc; border-radius: 50%; font-size: 15px; transition: transform .2s ease; }
+.expandable-story[open] .story-open-prompt span { transform: rotate(45deg); }
+.story-expanded { padding: 0 28px 28px; border-top: 1px solid var(--line); }
+.story-expanded h4 { margin: 21px 0 8px; color: var(--wine-dark); font: 600 17px/1.35 var(--serif); }
+.story-expanded p, .story-expanded li { color: var(--muted); font-size: 12px; line-height: 1.85; }
+.story-expanded p { margin: 0 0 12px; }
+.story-expanded ul { margin: 8px 0 16px; padding-left: 20px; }
+.story-expanded li { margin: 0 0 8px; padding-left: 3px; }
+.story-expanded li strong { color: var(--wine-dark); }
+.story-timeline { margin-top: 13px; border-left: 1px solid #cdbfae; padding-left: 17px; }
+.story-timeline > div { position: relative; display: grid; grid-template-columns: 88px 1fr; gap: 13px; padding: 0 0 13px; }
+.story-timeline > div::before { content: ""; position: absolute; left: -21px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.story-timeline time { color: var(--red); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.story-timeline p { margin: 0; }
+.story-source-links { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+.story-source-links a { color: var(--wine); font-size: 10px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.story-source-links a:hover { color: var(--red); }
+@media(max-width:640px) {
+  .expandable-story > summary { padding: 22px 48px 22px 22px; }
+  .story-expanded { padding: 0 22px 22px; }
+  .story-expanded h4 { font-size: 16px; }
+  .story-expanded p, .story-expanded li { font-size: 11px; }
+  .story-timeline > div { grid-template-columns: 1fr; gap: 2px; }
+  .story-source-links { flex-direction: column; gap: 10px; }
+}
+
+/* После удаления служебной строки в подвале оставлены две колонки. */
+.footer-inner{grid-template-columns:1fr auto}

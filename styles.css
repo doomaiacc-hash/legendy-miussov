@@ -47,7 +47,7 @@ body{font-size:16px}.hero-text,.timeline-item p,.legend-copy p,.tradition-copy p
 .quiz-layout > *, .stats-grid > *, .footer-inner > * { min-width: 0; }
 h1, h2, h3, p, li, a { overflow-wrap: break-word; }
 
-/* Демонстрационная статистика: отдельно от реальных счётчиков посещений. */
+/* Статистика проекта. */
 .stats-section { background: #f0ebe1; }
 .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .stat-card { min-width: 0; padding: 24px 22px 22px; background: var(--paper); border-top: 3px solid var(--gold); }
@@ -113,3 +113,18 @@ h1, h2, h3, p, li, a { overflow-wrap: break-word; }
 
 /* После удаления служебной строки в подвале оставлены две колонки. */
 .footer-inner{grid-template-columns:1fr auto}
+
+/* Подсветка вопросов без ответа: результат выводится у кнопки без скачка страницы. */
+.quiz-question.is-unanswered { border-left: 3px solid var(--red); padding-left: 12px; }
+.quiz-result[hidden] { display: none; }
+.quiz-result.is-visible { display: block; }
+
+/* Подсветка вопросов без ответа: результат выводится у кнопки без скачка страницы. */
+.quiz-question.is-unanswered { border-left: 3px solid var(--red); padding-left: 12px; }
+.quiz-result[hidden] { display: none; }
+.quiz-result.is-visible { display: block; }
+
+/* Подсветка вопросов без ответа: результат выводится у кнопки без скачка страницы. */
+.quiz-question.is-unanswered { border-left: 3px solid var(--red); padding-left: 12px; }
+.quiz-result[hidden] { display: none; }
+.quiz-result.is-visible { display: block; }

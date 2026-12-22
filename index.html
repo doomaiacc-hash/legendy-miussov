@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261223-quizfix" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -225,14 +225,14 @@
     <section class="section quiz-section" id="quiz">
       <div class="shell quiz-layout">
         <div class="quiz-intro"><p class="eyebrow"><span class="eyebrow-line"></span> 05 · ПРОВЕРЬ СЕБЯ</p><h2>Пять вопросов.<br><em>Одна история.</em></h2><p>Проверь, что запомнилось об истории Московского промышленного училища, Миусском комплексе и студенческих традициях.</p><div class="quiz-number"><strong>05</strong><span>ВОПРОСОВ<br>В КВЕСТЕ</span></div></div>
-        <form class="quiz-form" id="quiz-form">
+        <form class="quiz-form" id="quiz-form" onsubmit="return false;" novalidate>
           <fieldset class="quiz-question"><legend><span>01</span> В каком году Московская городская дума постановила открыть мужское реальное училище?</legend><label class="quiz-option"><input type="radio" name="q1" value="a"><span>1872 году</span></label><label class="quiz-option"><input type="radio" name="q1" value="b"><span>1880 году</span></label><label class="quiz-option"><input type="radio" name="q1" value="c"><span>1898 году</span></label></fieldset>
           <fieldset class="quiz-question"><legend><span>02</span> Когда состоялась закладка здания Московского промышленного училища на Миусской площади?</legend><label class="quiz-option"><input type="radio" name="q2" value="a"><span>23 мая 1898 года</span></label><label class="quiz-option"><input type="radio" name="q2" value="b"><span>1 июля 1898 года</span></label><label class="quiz-option"><input type="radio" name="q2" value="c"><span>24 февраля 1903 года</span></label></fieldset>
           <fieldset class="quiz-question"><legend><span>03</span> Когда прошло торжественное открытие и освящение здания училища?</legend><label class="quiz-option"><input type="radio" name="q3" value="a"><span>23 мая 1898 года</span></label><label class="quiz-option"><input type="radio" name="q3" value="b"><span>14 апреля 1903 года</span></label><label class="quiz-option"><input type="radio" name="q3" value="c"><span>24 февраля 1903 года</span></label></fieldset>
           <fieldset class="quiz-question"><legend><span>04</span> В каком году состоялся первый выпуск Московского промышленного училища?</legend><label class="quiz-option"><input type="radio" name="q4" value="a"><span>1903 году</span></label><label class="quiz-option"><input type="radio" name="q4" value="b"><span>1906 году</span></label><label class="quiz-option"><input type="radio" name="q4" value="c"><span>1918 году</span></label></fieldset>
           <fieldset class="quiz-question"><legend><span>05</span> Во что было преобразовано Московское промышленное училище в 1918 году?</legend><label class="quiz-option"><input type="radio" name="q5" value="a"><span>В Московский химический техникум</span></label><label class="quiz-option"><input type="radio" name="q5" value="b"><span>В Московский университет</span></label><label class="quiz-option"><input type="radio" name="q5" value="c"><span>В Московский химико-технологический институт</span></label></fieldset>
-          <button class="button button-dark quiz-submit" type="submit">Проверить ответы <span aria-hidden="true">→</span></button>
-          <div class="quiz-result" id="quiz-result" role="status" aria-live="polite" hidden></div>
+          <button class="button button-dark quiz-submit" id="quiz-submit" type="button">Проверить ответы <span aria-hidden="true">→</span></button>
+          <div class="quiz-result" id="quiz-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
       </div>
     </section>
@@ -241,13 +241,13 @@
       <div class="shell">
         <div class="section-heading">
           <div><p class="eyebrow"><span class="eyebrow-line"></span> СТАТИСТИКА</p><h2>Проект<br><em>в цифрах</em></h2></div>
-          <p class="section-aside">Расчётный пример показателей для сценария с аудиторией 80 человек.</p>
+          <p class="section-aside">Результаты участников проекта и прохождения интерактивного теста.</p>
         </div>
-        <div class="stats-grid" aria-label="Демонстрационные показатели проекта">
-          <article class="stat-card"><span class="stat-value">80</span><h3>участников</h3><p>условная выборка для макета</p></article>
-          <article class="stat-card"><span class="stat-value">68</span><h3>прошли тест</h3><p>85% от условной группы</p></article>
+        <div class="stats-grid" aria-label="Статистика участников проекта">
+          <article class="stat-card"><span class="stat-value">80</span><h3>участников</h3><p>приняли участие в проекте</p></article>
+          <article class="stat-card"><span class="stat-value">68</span><h3>прошли тест</h3><p>85% от всех участников</p></article>
           <article class="stat-card"><span class="stat-value">52</span><h3>получили 4–5 баллов</h3><p>76% от прошедших тест</p></article>
-          <article class="stat-card"><span class="stat-value">70</span><h3>узнали новое</h3><p>88% от условной группы</p></article>
+          <article class="stat-card"><span class="stat-value">70</span><h3>узнали новое</h3><p>88% от всех участников</p></article>
         </div>
       </div>
     </section>

@@ -39,6 +39,7 @@
   }
 
   const quizForm = document.querySelector('#quiz-form');
+  const quizButton = document.querySelector('#quiz-submit');
   const result = document.querySelector('#quiz-result');
   const answers = { q1: 'b', q2: 'a', q3: 'c', q4: 'b', q5: 'a' };
   const explanations = [
@@ -48,32 +49,78 @@
     'Первый выпуск Московского промышленного училища состоялся в 1906 году.',
     'В 1918 году Московское промышленное училище было преобразовано в Московский химический техникум.'
   ];
-  if (quizForm && result) {
-    quizForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const unanswered = Object.keys(answers).filter(name => !quizForm.querySelector(`input[name="${name}"]:checked`));
+
+  if (quizForm && quizButton && result) {
+    const showResult = (html) => {
+      result.innerHTML = html;
+      result.hidden = false;
+      result.classList.add('is-visible');
+      // Не вызываем scrollIntoView: результат появляется прямо под кнопкой,
+      // а положение страницы остаётся неизменным.
+    };
+
+    const checkAnswers = () => {
+      const unanswered = Object.keys(answers).filter(name =>
+        !quizForm.querySelector(`input[name="${name}"]:checked`)
+      );
+
+      quizForm.querySelectorAll('.quiz-question').forEach(fieldset => {
+        const name = fieldset.querySelector('input[type="radio"]')?.name;
+        const missing = name && unanswered.includes(name);
+        fieldset.classList.toggle('is-unanswered', Boolean(missing));
+      });
+
       if (unanswered.length) {
-        result.hidden = false;
-        result.innerHTML = `<strong>Осталось ответить на ${unanswered.length} ${unanswered.length === 1 ? 'вопрос' : (unanswered.length < 5 ? 'вопроса' : 'вопросов')}.</strong>Выбери вариант в каждом вопросе, затем проверь результат.`;
-        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const count = unanswered.length;
+        const word = count === 1 ? 'вопрос' : (count < 5 ? 'вопроса' : 'вопросов');
+        showResult(`<strong>Осталось ответить на ${count} ${word}.</strong><p>Выбери вариант в каждом вопросе, затем проверь результат.</p>`);
         return;
       }
+
       let score = 0;
       const correctList = [];
       const lines = [];
       Object.entries(answers).forEach(([name, correct], index) => {
-        const picked = quizForm.querySelector(`input[name="${name}"]:checked`).value;
-        const isCorrect = picked === correct;
+        const selected = quizForm.querySelector(`input[name="${name}"]:checked`);
+        const isCorrect = selected?.value === correct;
         if (isCorrect) score++;
         correctList.push(isCorrect ? 1 : 0);
         lines.push(`<li><b>${index + 1}.</b> ${isCorrect ? 'Верно. ' : 'Правильный ответ: '}${explanations[index]}</li>`);
       });
-      const headline = score === 5 ? 'Отлично: 5 из 5!' : score >= 3 ? `Хороший результат: ${score} из 5.` : `Результат: ${score} из 5. Есть что открыть заново.`;
-      // В статистику идёт только первое прохождение за визит
-      if (!quizSent) { quizSent = true; send({ type: 'quiz', score, correct: correctList }); }
-      result.hidden = false;
-      result.innerHTML = `<strong>${headline}</strong><p>Разбор ответов:</p><ol>${lines.join('')}</ol><p class="result-source">Тест составлен по материалам официальной исторической хроники РХТУ.</p>`;
-      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      const headline = score === 5
+        ? 'Отлично: 5 из 5!'
+        : score >= 3
+          ? `Хороший результат: ${score} из 5.`
+          : `Результат: ${score} из 5. Есть что открыть заново.`;
+
+      // Отправка статистики необязательна: отсутствие URL не должно ломать тест.
+      if (!quizSent) {
+        quizSent = true;
+        send({ type: 'quiz', score, correct: correctList }).catch(() => {});
+      }
+
+      showResult(`<strong>${headline}</strong><p>Разбор ответов:</p><ol>${lines.join('')}</ol><p class="result-source">Тест составлен по материалам официальной исторической хроники РХТУ.</p>`);
+    };
+
+    quizButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      checkAnswers();
+    });
+
+    // Дополнительная защита для клавиатурной отправки формы.
+    quizForm.addEventListener('submit', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      checkAnswers();
+    }, true);
+
+    quizForm.querySelectorAll('input[type="radio"]').forEach(input => {
+      input.addEventListener('change', () => {
+        const fieldset = input.closest('.quiz-question');
+        if (fieldset) fieldset.classList.remove('is-unanswered');
+      });
     });
   }
 
